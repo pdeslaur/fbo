@@ -1,6 +1,6 @@
 # caddy-sso
 
-[Caddy](https://caddyserver.com) built with two extra modules:
+[Caddy](https://caddyserver.com) built with three extra modules:
 
 - [caddy-pocketid](https://github.com/pdeslaur/caddy-pocketid), which adds the
   `pocketid_auth` directive for single sign-on with
@@ -10,6 +10,9 @@
   `dns.providers.cloudflare_sts`, to solve ACME DNS-01 challenges through
   [cloudflare-sts](https://github.com/pdeslaur/cloudflare-sts) with the
   workload's SPIFFE identity rather than holding a DNS token.
+- [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare),
+  `dns.providers.cloudflare`, to solve them with a Cloudflare API token
+  instead, for a host without a SPIFFE identity.
 
 ## Image
 
@@ -40,5 +43,5 @@ podman run --rm --entrypoint caddy ghcr.io/pdeslaur/caddy-sso:latest list-module
 ## Updates
 
 A daily [update workflow](../.github/workflows/update.yaml) bumps Caddy and the
-two modules to their latest releases and opens a pull request that merges once
+three modules to their latest releases and opens a pull request that merges once
 the build passes. See [melange-update](../tools/cmd/melange-update) for how.
