@@ -135,7 +135,7 @@ jobs:
         # the runner, which needs apt. --privileged lets melange create the
         # bubblewrap sandboxes it builds and tests in.
         container:
-            image: cgr.dev/chainguard/melange:latest-dev@sha256:2112c5d0451ebd719aee1effa7217bd3a0d92637d788cbb2db230ff1599baf7b
+            image: cgr.dev/chainguard/melange:latest-dev@sha256:f05377833b22b99af106bd52dcbfc329f461925b2a7cff34dfd32282dd292eda
             options: --privileged
         strategy:
             fail-fast: false
@@ -414,7 +414,7 @@ jobs:
             # --vcs=false leaves the commit out of the index's annotations, so
             # that an image rebuilt from the same packages keeps its digest.
             - name: Build and publish image
-              uses: docker://cgr.dev/chainguard/apko:latest@sha256:c613b878b9ea468cdf94bcc311b7bad5786b9ce633b903e16a04e50a77a346db
+              uses: docker://cgr.dev/chainguard/apko:latest@sha256:57eb0d16aa34f1118cec7ee4a9f1f3534aa2d88bb5398e94f36978aeeae07ccc
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               with:
