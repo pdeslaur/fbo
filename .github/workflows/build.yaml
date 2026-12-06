@@ -135,7 +135,7 @@ jobs:
         # the runner, which needs apt. --privileged lets melange create the
         # bubblewrap sandboxes it builds and tests in.
         container:
-            image: cgr.dev/chainguard/melange:latest-dev@sha256:253f46283246e52ebba19d1d63c1aabcc8f4388e06533236d1fd5d9e8c826724
+            image: cgr.dev/chainguard/melange:latest-dev@sha256:39c2a4105fc98f9d457049e0a0430c55b9d662e4ed0e814a3a75ae73fdbddbc0
             options: --privileged
         strategy:
             fail-fast: false
