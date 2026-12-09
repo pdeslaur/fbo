@@ -1,6 +1,6 @@
 package:
     name: ghostunnel
-    version: "1.11.5"
+    version: "1.12.0"
     epoch: 0
     description: TLS proxy with mutual authentication, including SPIFFE
     copyright:
@@ -18,7 +18,7 @@ environment:
         packages:
             - busybox
             - ca-certificates-bundle
-            - go-1.27=1.27.4-r0
+            - go-1.27=1.27.5-r0
     # Without cgo, ghostunnel leaves out PKCS#11 and the macOS and Windows
     # keychains, as upstream's container images do.
     environment:
@@ -29,7 +29,7 @@ pipeline:
       with:
           repository: https://github.com/ghostunnel/ghostunnel
           tag: v${{package.version}}
-          expected-commit: ab198e2d4b63e20c95e974f92d6d3386554a2eba
+          expected-commit: 2527f96f2697c9f38f4c029560324f0c8e63adef
 
     - uses: go/build
       with:
