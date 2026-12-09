@@ -1,7 +1,7 @@
 package:
     name: mautrix-signal
     version: "0.2611.0"
-    epoch: 0
+    epoch: 1
     description: A Matrix-Signal puppeting bridge
     copyright:
         - license: AGPL-3.0-or-later
@@ -17,7 +17,7 @@ environment:
             - busybox
             - ca-certificates-bundle
             - git
-            - go-1.27=1.27.4-r0
+            - go-1.27=1.27.5-r0
             # libsignal's Rust toolchain, from its rust-toolchain file, and
             # what its crates build with: BoringSSL with cmake, bindings with
             # libclang, protobuf code with protoc.
