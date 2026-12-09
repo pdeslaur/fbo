@@ -4,7 +4,7 @@ package:
     # would replace this one in the image.
     name: caddy-sso
     version: "2.11.9"
-    epoch: 7
+    epoch: 8
     description: Caddy web server with the Cloudflare and cloudflare-sts DNS providers and Pocket ID single sign-on
     copyright:
         - license: Apache-2.0
@@ -21,7 +21,7 @@ environment:
         packages:
             - busybox
             - ca-certificates-bundle
-            - go-1.27=1.27.4-r0
+            - go-1.27=1.27.5-r0
     environment:
         CGO_ENABLED: "0"
 
