@@ -7,16 +7,13 @@ trust:
   groups:
     owner:
       github: {user: {pdeslaur: 1692704}}
-    # The bots that open this repository's pull requests: octo-sts for the
-    # update and digests workflows, and Dependabot. The IDs are their bot
-    # users' IDs.
+    # The bot that opens this repository's pull requests: octo-sts, for the
+    # update and digests workflows and Renovate. The ID is its bot user's ID.
     octo-sts:
       github: {app: {octo-sts: 157150467}}
-    dependabot:
-      github: {app: {dependabot: 49699333}}
   subrings:
     trusted:
-      authors: [owner, octo-sts, dependabot]
+      authors: [owner, octo-sts]
   # Required once a trust section exists. Checks don't get the token.
   github_token: 1.trusted
   cache:

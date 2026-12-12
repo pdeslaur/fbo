@@ -83,7 +83,7 @@ The pull requests are opened with an [octo-sts](https://github.com/octo-sts/app)
 token, as allowed by [`.github/chainguard/update.sts.yaml`](.github/chainguard/update.sts.yaml),
 so that they trigger the build.
 
-[Dependabot](.github/dependabot.yml) checks for GitHub Actions and Go module
-updates weekly. Its pull requests get auto-merge from the
-[Dependabot workflow](.github/workflows/dependabot.yaml), through octo-sts like
-the update workflow's, so they merge once the checks pass.
+[Renovate](https://github.com/pdeslaur/renovate) checks for GitHub Actions and Go
+module updates, once a release is two days old, and its pull requests merge once
+the checks pass. It runs from its own repository with an octo-sts token, as
+allowed by [`.github/chainguard/renovate.sts.yaml`](.github/chainguard/renovate.sts.yaml).
