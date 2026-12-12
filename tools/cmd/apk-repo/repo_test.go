@@ -241,7 +241,7 @@ func TestIndexRefusesUnverifiedIndex(t *testing.T) {
 	s, publicKey := newKey(t)
 	other, otherPublicKey := newKey(t)
 	st := newMemStore()
-	st.objects["os/x86_64/foo-1.0-r0.apk"] = pkg(t, s, publicKey, "foo", "1.0-r0", "x86_64")
+	st.objects["os/x86_64/foo-1.0-r0.apk"] = pkg(t, other, otherPublicKey, "foo", "1.0-r0", "x86_64")
 	if err := index(ctx, st, other, "other.rsa.pub", otherPublicKey, "x86_64"); err != nil {
 		t.Fatal(err)
 	}
@@ -249,6 +249,32 @@ func TestIndexRefusesUnverifiedIndex(t *testing.T) {
 	st.objects["os/x86_64/bar-2.0-r1.apk"] = pkg(t, s, publicKey, "bar", "2.0-r1", "x86_64")
 	if err := index(ctx, st, s, "test.rsa.pub", publicKey, "x86_64"); err == nil {
 		t.Error("index() built on an index signed by another key, want error")
+	}
+}
+
+func TestIndexRefusesUnverifiedPackage(t *testing.T) {
+	ctx := context.Background()
+	s, publicKey := newKey(t)
+	other, otherPublicKey := newKey(t)
+
+	// Package signed by another key is refused.
+	st := newMemStore()
+	st.objects["os/x86_64/foo-1.0-r0.apk"] = pkg(t, s, publicKey, "foo", "1.0-r0", "x86_64")
+	if err := index(ctx, st, s, "test.rsa.pub", publicKey, "x86_64"); err != nil {
+		t.Fatal(err)
+	}
+	st.objects["os/x86_64/bar-99.0-r0.apk"] = pkg(t, other, otherPublicKey, "bar", "99.0-r0", "x86_64")
+	if err := index(ctx, st, s, "test.rsa.pub", publicKey, "x86_64"); err == nil {
+		t.Error("index() indexed a package signed by another key, want error")
+	}
+
+	// Unsigned package is refused.
+	st2 := newMemStore()
+	control := gzipTar(t, false, ".PKGINFO", "pkgname = bar\npkgver = 1.0-r0\narch = x86_64\nsize = 10\norigin = bar\nbuilddate = 1794700000\nlicense = MIT\n")
+	data := gzipTar(t, true, "usr/bin/bar", "#!/bin/sh\n")
+	st2.objects["os/x86_64/bar-1.0-r0.apk"] = append(control, data...)
+	if err := index(ctx, st2, s, "test.rsa.pub", publicKey, "x86_64"); err == nil {
+		t.Error("index() indexed an unsigned package, want error")
 	}
 }
 
