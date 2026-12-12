@@ -80,8 +80,8 @@ func upload(ctx context.Context, st store, files []string) error {
 }
 
 // index adds the packages the repository has for arch but its index doesn't
-// list to the index, and signs and writes it. The index is verified with
-// publicKey before it's changed.
+// list to the index, and signs and writes it. Both the existing index and
+// every unlisted package are verified with publicKey before the index changes.
 func index(ctx context.Context, st store, s apksign.Signer, keyName string, publicKey []byte, arch string) error {
 	ctx = clog.WithValues(ctx, "arch", arch)
 
@@ -118,6 +118,9 @@ func index(ctx context.Context, st store, s apksign.Signer, keyName string, publ
 		data, err := st.Get(ctx, o.Key)
 		if err != nil {
 			return err
+		}
+		if err := apksign.Verify(data, publicKey); err != nil {
+			return fmt.Errorf("%s: %w", o.Key, err)
 		}
 		pkg, err := apk.ParsePackage(ctx, bytes.NewReader(data), uint64(len(data)))
 		if err != nil {
