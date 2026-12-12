@@ -16,7 +16,7 @@ import (
 
 	"github.com/chainguard-dev/clog"
 	"github.com/pdeslaur/fbo/tools/internal/apksign"
-	"github.com/sethvargo/go-envconfig"
+	"github.com/sethvargo/go-envconfig/v2"
 )
 
 type config struct {
