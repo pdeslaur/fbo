@@ -33,7 +33,7 @@ import (
 	"time"
 
 	"github.com/chainguard-dev/clog"
-	"github.com/sethvargo/go-envconfig"
+	"github.com/sethvargo/go-envconfig/v2"
 	"golang.org/x/mod/module"
 	"golang.org/x/mod/semver"
 )
