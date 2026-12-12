@@ -4,7 +4,7 @@ package:
     # would replace this one in the image.
     name: caddy-sso
     version: "2.11.9"
-    epoch: 9
+    epoch: 10
     description: Caddy web server with the Cloudflare and cloudflare-sts DNS providers and Pocket ID single sign-on
     copyright:
         - license: Apache-2.0
@@ -50,7 +50,7 @@ pipeline:
             echo 'func main() { caddycmd.Main() }'
           } > cmd/caddy/main.go
           go get github.com/caddy-dns/cloudflare@v0.2.4
-          go get github.com/pdeslaur/caddy-pocketid@v0.4.1
+          go get github.com/pdeslaur/caddy-pocketid@v0.5.0
           go get github.com/pdeslaur/cloudflare-sts@v0.27.0
           go mod tidy
 
