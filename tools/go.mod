@@ -3,7 +3,7 @@ module github.com/pdeslaur/fbo/tools
 go 1.27.5
 
 require (
-	chainguard.dev/apko v1.5.14
+	chainguard.dev/apko v1.5.15
 	cloud.google.com/go/kms v1.37.0
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/credentials v1.21.11
@@ -17,7 +17,7 @@ require (
 
 require (
 	chainguard.dev/go-grpc-kit v0.20.0 // indirect
-	chainguard.dev/sdk v0.5.45 // indirect
+	chainguard.dev/sdk v0.5.56 // indirect
 	cloud.google.com/go v0.123.0 // indirect
 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
