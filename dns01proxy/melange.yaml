@@ -1,7 +1,7 @@
 package:
     name: dns01proxy
     version: "0.1.23"
-    epoch: 3
+    epoch: 4
     description: Proxy server for ACME DNS-01 challenges
     copyright:
         - license: Apache-2.0
@@ -54,7 +54,7 @@ pipeline:
             echo ''
             echo 'func main() { cmd.Execute() }'
           } > ./cmd/all/main.go
-          go get github.com/pdeslaur/cloudflare-sts@v0.27.0
+          go get github.com/pdeslaur/cloudflare-sts@v0.27.1
           go mod tidy
 
     - uses: go/build
