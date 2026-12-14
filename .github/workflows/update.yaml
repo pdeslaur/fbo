@@ -78,7 +78,7 @@ jobs:
                   branch: update/${{ steps.update.outputs.package }}
                   delete-branch: true
                   title: ${{ steps.update.outputs.title }}
-                  commit-message: "${{ matrix.dir }}: ${{ steps.update.outputs.title }}"
+                  commit-message: ${{ steps.update.outputs.title }}
                   body: |
                       ${{ steps.update.outputs.body }}
                       Auto-merge is enabled; this will merge once the build checks pass.
