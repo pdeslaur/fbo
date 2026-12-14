@@ -31,7 +31,7 @@ func TestTitleAndBody(t *testing.T) {
 		URL:  "https://pkg.go.dev/github.com/pdeslaur/caddy-pocketid@v0.1.6",
 	}}
 
-	if got, want := title(updates), "Update caddy to v2.12.0, caddy-pocketid to v0.1.6"; got != want {
+	if got, want := title("caddy", updates), "chore(caddy): update caddy to v2.12.0, caddy-pocketid to v0.1.6"; got != want {
 		t.Errorf("title() = %q, want %q", got, want)
 	}
 

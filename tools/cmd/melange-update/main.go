@@ -114,7 +114,7 @@ func main() {
 
 	clog.InfoContext(ctx, "updated melange config", "updates", len(updates), "epoch", epoch)
 	setOutput(ctx, cfg.GitHubOutput, "updated", "true")
-	setOutput(ctx, cfg.GitHubOutput, "title", title(updates))
+	setOutput(ctx, cfg.GitHubOutput, "title", title(src.Name, updates))
 	setOutput(ctx, cfg.GitHubOutput, "body", body(src.Name, updates))
 }
 
