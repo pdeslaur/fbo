@@ -27,13 +27,14 @@ func (u update) shortName() string {
 	return base
 }
 
-// title summarizes updates for a pull request title and commit message.
-func title(updates []update) string {
+// title summarizes pkg's updates for a pull request title and commit message,
+// as a Conventional Commit scoped to the package.
+func title(pkg string, updates []update) string {
 	parts := make([]string, len(updates))
 	for i, u := range updates {
 		parts[i] = u.shortName() + " to " + u.To
 	}
-	return "Update " + strings.Join(parts, ", ")
+	return "chore(" + pkg + "): update " + strings.Join(parts, ", ")
 }
 
 // body describes updates for a pull request body as a Markdown list.
