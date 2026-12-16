@@ -1,7 +1,7 @@
 package:
     name: mautrix-whatsapp
-    version: "0.2611.0"
-    epoch: 1
+    version: "0.2612.0"
+    epoch: 0
     description: A Matrix-WhatsApp puppeting bridge
     copyright:
         - license: AGPL-3.0-or-later
@@ -24,7 +24,7 @@ pipeline:
       with:
           repository: https://github.com/mautrix/whatsapp
           tag: v${{package.version}}
-          expected-commit: 64e67416013b475d29e80e0a736d2b9afeb6e8cc
+          expected-commit: 5175488d970d5dd3805586bf26079f1ac0a263f1
 
     # As the bridge's build.sh does: maubuild stamps the version from git, and
     # goolm is the pure-Go Olm, so there's no libolm. cgo links go-sqlite3.
