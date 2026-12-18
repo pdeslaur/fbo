@@ -31,6 +31,9 @@ podman run -d -i \
     ghcr.io/pdeslaur/factorio:latest
 ```
 
+- The server runs as `nonroot` (65532), which must be able to write to the
+  mounted directories: with rootless podman, `podman unshare chown -R
+  65532:65532 config saves mods`. Named volumes take the image's ownership.
 - The server creates a new map at `/factorio/saves/save.zip` if there isn't one.
 - The example settings list the game publicly, which needs your factorio.com
   `username` and `token`. Without them, set `visibility.public` to `false`.
