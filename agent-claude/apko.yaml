@@ -1,0 +1,30 @@
+contents:
+    repositories:
+        - https://packages.wolfi.dev/os
+    keyring:
+        - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+        - wolfi-baselayout
+        - bash
+        - ca-certificates-bundle
+        - curl
+        - git
+        - gh
+        - go
+        - cue
+        - jq
+        - openssh-client
+        - claude-code
+
+environment:
+    TERM: xterm-256color
+    COLORTERM: truecolor
+
+work-dir: /work
+
+entrypoint:
+    command: /usr/bin/claude
+
+archs:
+    - x86_64
+    - aarch64

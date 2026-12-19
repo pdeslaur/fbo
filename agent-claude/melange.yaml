@@ -1,0 +1,49 @@
+package:
+    name: claude-code
+    version: "2.1.353"
+    epoch: 0
+    description: Claude Code CLI for ephemeral agent microVMs
+    copyright:
+        - license: PROPRIETARY
+    dependencies:
+        runtime:
+            - ca-certificates-bundle
+            - nodejs-22
+
+environment:
+    contents:
+        repositories:
+            - https://packages.wolfi.dev/os
+        keyring:
+            - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+        packages:
+            - busybox
+            - ca-certificates-bundle
+            - nodejs-22=22.23.2-r1
+            - npm=12.0.2-r0
+
+vars:
+    # Read by melange-update to find new releases.
+    update-url: https://registry.npmjs.org/@anthropic-ai/claude-code/latest
+    update-version: .version
+
+pipeline:
+    - name: Install @anthropic-ai/claude-code
+      runs: |
+          npm install \
+              --prefix "${{targets.destdir}}/usr" \
+              --global \
+              --omit=dev \
+              --no-audit \
+              --no-fund \
+              "@anthropic-ai/claude-code@${{package.version}}"
+          rm -rf "${{targets.destdir}}/usr/lib/node_modules/@anthropic-ai/claude-code/.git"
+
+    - name: Pre-seed onboarding state
+      runs: |
+          mkdir -p "${{targets.destdir}}/root/.claude"
+          printf '{"hasCompletedOnboarding":true}\n' > "${{targets.destdir}}/root/.claude.json"
+
+test:
+    pipeline:
+        - runs: claude --version

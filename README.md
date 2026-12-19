@@ -6,6 +6,7 @@ published to `ghcr.io/pdeslaur/<image>`.
 
 | Image | |
 |---|---|
+| [agent-claude](agent-claude) | Claude Code CLI with Go, CUE, Git, and GitHub CLI for ephemeral agent microVMs. |
 | [anki-sync](anki-sync) | The Anki sync server. |
 | [beeper-bridge](beeper-bridge) | A Beeper self-hosted bridge, run by bbctl. |
 | [caddy-sso](caddy-sso) | Caddy with the Cloudflare and cloudflare-sts DNS providers and Pocket ID single sign-on. |
