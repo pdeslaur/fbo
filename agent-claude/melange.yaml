@@ -36,6 +36,7 @@ pipeline:
               --omit=dev \
               --no-audit \
               --no-fund \
+              --allow-scripts=@anthropic-ai/claude-code \
               "@anthropic-ai/claude-code@${{package.version}}"
           rm -rf "${{targets.destdir}}/usr/lib/node_modules/@anthropic-ai/claude-code/.git"
 
