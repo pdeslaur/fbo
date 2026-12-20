@@ -6,14 +6,22 @@ contents:
     packages:
         - wolfi-baselayout
         - bash
+        - busybox
         - ca-certificates-bundle
+        - coreutils
         - curl
+        - diffutils
+        - findutils
         - git
         - gh
         - go
+        - grep
         - cue
         - jq
         - openssh-client
+        - procps
+        - ripgrep
+        - sed
         - claude-code
 
 environment:
