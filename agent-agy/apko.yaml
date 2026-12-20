@@ -14,11 +14,14 @@ contents:
         - diffutils
         - file
         - findutils
+        - gcc
         - gh
         - git
+        - glibc-dev
         - gnutar
         - go
         - grep
+        - hugo
         - jq
         - make
         - openssh-client
