@@ -6,6 +6,7 @@ published to `ghcr.io/pdeslaur/<image>`.
 
 | Image | |
 |---|---|
+| [agent-agy](agent-agy) | Antigravity CLI with Go, CUE, Git, and GitHub CLI for ephemeral agent microVMs. |
 | [agent-claude](agent-claude) | Claude Code CLI with Go, CUE, Git, and GitHub CLI for ephemeral agent microVMs. |
 | [anki-sync](anki-sync) | The Anki sync server. |
 | [beeper-bridge](beeper-bridge) | A Beeper self-hosted bridge, run by bbctl. |
