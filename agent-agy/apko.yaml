@@ -6,22 +6,31 @@ contents:
     packages:
         - wolfi-baselayout
         - bash
+        - build-base
         - busybox
         - ca-certificates-bundle
         - coreutils
+        - cue
         - curl
         - diffutils
+        - file
         - findutils
-        - git
         - gh
+        - git
+        - gnutar
         - go
         - grep
-        - cue
         - jq
         - openssh-client
+        - patch
+        - perl
         - procps
+        - python-3
         - ripgrep
         - sed
+        - unzip
+        - uv
+        - yq
         - antigravity-cli
 
 environment:
