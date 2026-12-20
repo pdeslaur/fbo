@@ -1,0 +1,38 @@
+contents:
+    repositories:
+        - https://packages.wolfi.dev/os
+    keyring:
+        - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+        - wolfi-baselayout
+        - bash
+        - busybox
+        - ca-certificates-bundle
+        - coreutils
+        - curl
+        - diffutils
+        - findutils
+        - git
+        - gh
+        - go
+        - grep
+        - cue
+        - jq
+        - openssh-client
+        - procps
+        - ripgrep
+        - sed
+        - antigravity-cli
+
+environment:
+    TERM: xterm-256color
+    COLORTERM: truecolor
+
+work-dir: /work
+
+entrypoint:
+    command: /usr/bin/agy
+
+archs:
+    - x86_64
+    - aarch64
