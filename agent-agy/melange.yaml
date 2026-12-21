@@ -1,7 +1,7 @@
 package:
     name: antigravity-cli
     version: "1.6.1"
-    epoch: 0
+    epoch: 1
     description: Antigravity CLI for ephemeral agent microVMs
     copyright:
         - license: PROPRIETARY
@@ -49,11 +49,15 @@ pipeline:
           tar -xzf cli_linux_*.tar.gz antigravity
           install -Dm755 antigravity "${{targets.destdir}}/usr/bin/agy"
 
-    - name: Pre-seed trusted workspace
+    - name: Pre-seed trusted workspace and OAuth session marker
       runs: |
           mkdir -p "${{targets.destdir}}/root/.gemini/antigravity-cli"
           printf '{"trustedWorkspaces":["/work"]}\n' > "${{targets.destdir}}/root/.gemini/antigravity-cli/settings.json"
+          # agy requires this empty marker file next to the mounted antigravity-oauth-token-unified token.
+          install -Dm600 /dev/null "${{targets.destdir}}/root/.gemini/antigravity-cli/antigravity-oauth-token-unified-session"
 
 test:
     pipeline:
-        - runs: agy --version
+        - runs: |
+              agy --version
+              test -f /root/.gemini/antigravity-cli/antigravity-oauth-token-unified-session
