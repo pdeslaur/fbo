@@ -1,7 +1,7 @@
 package:
     name: antigravity-cli
-    version: "1.6.1"
-    epoch: 1
+    version: "1.6.2"
+    epoch: 0
     description: Antigravity CLI for ephemeral agent microVMs
     copyright:
         - license: PROPRIETARY
@@ -19,8 +19,8 @@ environment:
             - busybox
 
 vars:
-    url-x86_64: https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64/cli_linux_x64.tar.gz
-    url-aarch64: https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-arm/cli_linux_arm64.tar.gz
+    url-x86_64: https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-x64/cli_linux_x64.tar.gz
+    url-aarch64: https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-arm/cli_linux_arm64.tar.gz
 
     # Read by melange-update to find new releases.
     update-url: https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json
@@ -34,14 +34,14 @@ pipeline:
       if: ${{build.arch}} == 'x86_64'
       with:
           uri: ${{vars.url-x86_64}}
-          expected-sha256: 773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b
+          expected-sha256: 5d27b2b25f8a142815bf412d9a0bbde5e0cba4839f04616e6032f142b190736a
           extract: false
 
     - uses: fetch
       if: ${{build.arch}} == 'aarch64'
       with:
           uri: ${{vars.url-aarch64}}
-          expected-sha256: ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa
+          expected-sha256: 857296f25ea145a2f435690a67bb9b5ffabcf1d6d9841be3d03a3a0cd0b25a69
           extract: false
 
     - name: Install agy
