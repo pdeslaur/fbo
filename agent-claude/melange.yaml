@@ -1,6 +1,6 @@
 package:
     name: claude-code
-    version: "2.1.355"
+    version: "2.1.357"
     epoch: 0
     description: Claude Code CLI for ephemeral agent microVMs
     copyright:
