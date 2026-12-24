@@ -1,6 +1,6 @@
 package:
     name: claude-code
-    version: "2.1.357"
+    version: "2.1.358"
     epoch: 0
     description: Claude Code CLI for ephemeral agent microVMs
     copyright:
@@ -20,7 +20,7 @@ environment:
             - busybox
             - ca-certificates-bundle
             - nodejs-22=22.23.2-r1
-            - npm=12.2.3-r5
+            - npm=12.2.3-r6
 
 vars:
     # Read by melange-update to find new releases.
