@@ -414,7 +414,7 @@ jobs:
             # --vcs=false leaves the commit out of the index's annotations, so
             # that an image rebuilt from the same packages keeps its digest.
             - name: Build and publish image
-              uses: docker://cgr.dev/chainguard/apko:latest@sha256:63d111005d84bb7048afb965071586d94345a60c22b3de366c806c5f1caf4810
+              uses: docker://cgr.dev/chainguard/apko:latest@sha256:04091d503307c4218fe57975bf97db540494e9370a554d3df4695423cf1174e9
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               with:
