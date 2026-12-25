@@ -1,5 +1,5 @@
-chainguard.dev/apko v1.5.25 h1:0CikDKZhDhH07tZSLxyKZBELTIR3beU5yLONaxJ7kqU=
-chainguard.dev/apko v1.5.25/go.mod h1:rTBqfeGSDhyFqKo4aRnFP5EJK5ILsZ5AsTTFOfCvKgw=
+chainguard.dev/apko v1.5.26 h1:1OiP/Ss5maGJ5zkV4ATMi9i2nfMXYScYDwpelwfS8f0=
+chainguard.dev/apko v1.5.26/go.mod h1:rTBqfeGSDhyFqKo4aRnFP5EJK5ILsZ5AsTTFOfCvKgw=
 chainguard.dev/go-grpc-kit v0.20.0 h1:MDwZtTlUlMSMEPcoi9m8tnu4g+M88T1toUZ3Th/+0Gc=
 chainguard.dev/go-grpc-kit v0.20.0/go.mod h1:ocuwyRX9tqRRvJkS3/ZkDYGMnl+6FLC4bvF0cm6DGsk=
 chainguard.dev/go-oidctest v0.4.0 h1:B9YTfoa1WtsrEg0wnFeSP7i9tth0LO+GICm2j8HOgWI=
