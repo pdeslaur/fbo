@@ -3,7 +3,7 @@ module github.com/pdeslaur/fbo/tools
 go 1.27.5
 
 require (
-	chainguard.dev/apko v1.5.25
+	chainguard.dev/apko v1.5.26
 	cloud.google.com/go/kms v1.38.0
 	github.com/aws/aws-sdk-go-v2 v1.51.2
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.3
