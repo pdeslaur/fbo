@@ -1,7 +1,7 @@
 package:
     name: mautrix-discord
-    version: "0.7.7"
-    epoch: 1
+    version: "0.7.8"
+    epoch: 0
     description: A Matrix-Discord puppeting bridge
     copyright:
         - license: AGPL-3.0-or-later
@@ -26,7 +26,7 @@ pipeline:
       with:
           repository: https://github.com/mautrix/discord
           tag: v${{package.version}}
-          expected-commit: c62165a46109d7c824bc0b4bb067ba02ea6528f1
+          expected-commit: c27e0d36dbcc09c23ef3c753587ef1c9b9e226c3
 
     # The bridge is on mautrix-go's older line, whose crypto package always
     # links libolm: goolm can't replace it, as it does for the other bridges.
