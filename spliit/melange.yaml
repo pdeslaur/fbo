@@ -1,7 +1,7 @@
 package:
     name: spliit
-    version: "2.10.2"
-    epoch: 4
+    version: "2.11.2"
+    epoch: 0
     description: Spliit Cloud web static files and Caddy proxy config
     copyright:
         - license: MIT
@@ -87,7 +87,7 @@ pipeline:
       with:
           repository: https://github.com/antonio-ivanovski/spliit-cloud
           tag: v${{package.version}}
-          expected-commit: 2f729fd5fbcc84c2edf051faafcfd024d254c732
+          expected-commit: 9fb9dadca8218dc5dd7b00408b203fd3fc8d9acc
 
     - name: Patch API bind address
       runs: |
