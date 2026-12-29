@@ -1,6 +1,6 @@
 package:
     name: ghostunnel
-    version: "1.12.0"
+    version: "1.12.1"
     epoch: 0
     description: TLS proxy with mutual authentication, including SPIFFE
     copyright:
@@ -29,7 +29,7 @@ pipeline:
       with:
           repository: https://github.com/ghostunnel/ghostunnel
           tag: v${{package.version}}
-          expected-commit: 2527f96f2697c9f38f4c029560324f0c8e63adef
+          expected-commit: 3bc0f875383477e5c9b463aedd1942235ce78b1d
 
     - uses: go/build
       with:
