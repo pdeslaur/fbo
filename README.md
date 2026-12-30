@@ -28,6 +28,9 @@ subpackages, and the `apko*.yaml` files of the images installing them, each
 documented in the directory's README. `tools/` is the Go module of the commands
 the workflows run, under `tools/cmd/`.
 
+[AGENTS.md](AGENTS.md) says how to check a change, and what a new image directory
+needs.
+
 ## Images
 
 The [build workflow](.github/workflows/build.yaml) builds each directory's
