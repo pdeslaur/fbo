@@ -40,6 +40,33 @@ podman run -d -i \
 - Keep stdin open with `-i`: the server shuts down when stdin closes.
 - `SAVE_FILE` and `CONFIG_FILE` override the save and settings paths.
 
+### Server options
+
+Options after the image name are passed to the Factorio server. For example, to
+let in only whitelisted players and set the admins:
+
+```sh
+podman run -d -i \
+    -v ./saves:/factorio/saves \
+    -v ./config:/factorio/config \
+    -v ./mods:/factorio/mods \
+    -p 34197:34197/udp \
+    ghcr.io/pdeslaur/factorio:latest \
+    --use-server-whitelist \
+    --server-whitelist /factorio/config/server-whitelist.json \
+    --server-adminlist /factorio/config/server-adminlist.json
+```
+
+Each file is a JSON array of player names, such as `["alice", "bob"]`. The
+server saves changes made with `/whitelist` and `/promote` to them.
+
+To list every option:
+
+```sh
+podman run --rm --entrypoint sh ghcr.io/pdeslaur/factorio:latest \
+    -c '/factorio/bin/*/factorio --help'
+```
+
 ## Updates
 
 A daily [update workflow](../.github/workflows/update.yaml) bumps Factorio to

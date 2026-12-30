@@ -8,4 +8,4 @@ if [ ! -e "${SAVE_FILE}" ]; then
   "$BIN" --create "${SAVE_FILE}"
 fi
 
-exec "$BIN" --start-server "${SAVE_FILE}" --server-settings "${CONFIG_FILE}"
+exec "$BIN" --start-server "${SAVE_FILE}" --server-settings "${CONFIG_FILE}" "$@"
