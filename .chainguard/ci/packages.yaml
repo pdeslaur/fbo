@@ -33,6 +33,7 @@ checks:
         SSL_CERT_FILE=/home/build/.checks-ca.pem \
         GIT_SSL_CAINFO=/home/build/.checks-ca.pem \
         CARGO_HTTP_CAINFO=/home/build/.checks-ca.pem \
+        NODE_EXTRA_CA_CERTS=/home/build/.checks-ca.pem \
         >checks-ca.env
 
       melange keygen "melange-$ARCH.rsa"
@@ -54,6 +55,22 @@ checks:
     # One entry per image directory and arch. An image directory needs its
     # entries added here.
     foreach:
+      - name: agent-agy-x86_64
+        vars: {DIR: agent-agy, ARCH: x86_64}
+        resources: medium-amd64
+        when: {changed: ["agent-agy/**", .chainguard/ci/packages.yaml, .chainguard/ci/env/melange.yaml]}
+      - name: agent-agy-aarch64
+        vars: {DIR: agent-agy, ARCH: aarch64}
+        resources: medium-arm64
+        when: {changed: ["agent-agy/**", .chainguard/ci/packages.yaml, .chainguard/ci/env/melange.yaml]}
+      - name: agent-claude-x86_64
+        vars: {DIR: agent-claude, ARCH: x86_64}
+        resources: medium-amd64
+        when: {changed: ["agent-claude/**", .chainguard/ci/packages.yaml, .chainguard/ci/env/melange.yaml]}
+      - name: agent-claude-aarch64
+        vars: {DIR: agent-claude, ARCH: aarch64}
+        resources: medium-arm64
+        when: {changed: ["agent-claude/**", .chainguard/ci/packages.yaml, .chainguard/ci/env/melange.yaml]}
       - name: anki-sync-x86_64
         vars: {DIR: anki-sync, ARCH: x86_64}
         resources: medium-amd64
