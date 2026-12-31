@@ -25,6 +25,7 @@ contents:
         - jq
         - make
         - openssh-client
+        - openssl-dev
         - patch
         - perl
         - procps
