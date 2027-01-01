@@ -1,11 +1,11 @@
-chainguard.dev/apko v1.5.28 h1:Tek1qN3AjEs5+avwd5qjSiU95DwHuUEeETXwt5+stCQ=
-chainguard.dev/apko v1.5.28/go.mod h1:NLur6gZ5BnU2wHC/tn/3JWWEXlTUgYy6Aj1OcBgpfVA=
+chainguard.dev/apko v1.5.30 h1:1bqJ/USZgaHsr50J7uP6+DpJNgQiL2lnGvIPdq/9/q4=
+chainguard.dev/apko v1.5.30/go.mod h1:jgkTDmFAUe4TWSXhz4cL2DmBDPIC4a7KFduCtLE9FOY=
 chainguard.dev/go-grpc-kit v0.20.0 h1:MDwZtTlUlMSMEPcoi9m8tnu4g+M88T1toUZ3Th/+0Gc=
 chainguard.dev/go-grpc-kit v0.20.0/go.mod h1:ocuwyRX9tqRRvJkS3/ZkDYGMnl+6FLC4bvF0cm6DGsk=
 chainguard.dev/go-oidctest v0.4.0 h1:B9YTfoa1WtsrEg0wnFeSP7i9tth0LO+GICm2j8HOgWI=
 chainguard.dev/go-oidctest v0.4.0/go.mod h1:IIic4S3je1I7Acy3bqPtaSPefGEsQDzUp7NJF35MPV4=
-chainguard.dev/sdk v0.6.33 h1:6OPkk1+glr2WdRzyE0RIPUT37GKhR9twtNmQRioS9iQ=
-chainguard.dev/sdk v0.6.33/go.mod h1:MDplOfilNFo/ra9Zy6e4r7RgMQlbOOnOGf3NIFXsoxM=
+chainguard.dev/sdk v0.6.37 h1:R8kAje/S3o7xAVHjlDYMOm2TKWn2BQ6MBu/ldBmE0fw=
+chainguard.dev/sdk v0.6.37/go.mod h1:MDplOfilNFo/ra9Zy6e4r7RgMQlbOOnOGf3NIFXsoxM=
 cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
 cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
 cloud.google.com/go/auth v0.24.7 h1:ThhYrsu8wV26INpP/IohRI7r2ikmYMLSav0vMfHANbQ=
